@@ -8,7 +8,7 @@ export const PROFILE = {
   role: 'Java Backend Engineer',
   company: 'Route Mobile (Proximus Global)',
   location: 'Mumbai, India',
-  email: 'prankale1828@gmail.com',
+  email: 'pranaykale06@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pranay-kale-1a89a6293',
   github: 'https://github.com/',
   resume: 'resume/Pranay_Kale.pdf',

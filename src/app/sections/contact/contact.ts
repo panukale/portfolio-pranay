@@ -25,8 +25,8 @@ import { ScrollFx, Tilt } from '../../shared/scroll-fx';
         </div>
 
         <div class="links">
-          <a class="btn" [href]="profile.resume" download><app-icon name="download" />Résumé, full (PDF)</a>
-          <a class="btn" [href]="profile.resumeShort" download><app-icon name="download" />Résumé, 2 pages</a>
+          <a class="btn" [href]="profile.resume" download><app-icon name="download" />Resume, full (PDF)</a>
+          <a class="btn" [href]="profile.resumeShort" download><app-icon name="download" />Resume, 2 pages</a>
           <a class="btn" [href]="profile.linkedin" target="_blank" rel="noopener"><app-icon name="linkedin" />LinkedIn</a>
         </div>
       </div>

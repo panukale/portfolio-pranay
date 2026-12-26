@@ -86,7 +86,7 @@ export class CommandPalette {
     ].map(([id, label]) => ({ label, group: 'Go to', run: () => this.ui.scrollTo(id) })),
     ...FLOWS.map((f) => ({ label: `Show the ${f.title} flow`, group: 'Flow', run: () => this.ui.showFlow(f.id) })),
     { label: 'Copy email address', group: 'Action', run: () => this.ui.copy(PROFILE.email, 'Email copied') },
-    { label: 'Download résumé (PDF)', group: 'Action', run: () => this.open(PROFILE.resume, true) },
+    { label: 'Download resume (PDF)', group: 'Action', run: () => this.open(PROFILE.resume, true) },
     { label: 'Open LinkedIn', group: 'Link', run: () => this.open(PROFILE.linkedin) },
     { label: 'Open GitHub', group: 'Link', run: () => this.open(PROFILE.github) },
     { label: 'Toggle light / dark theme', group: 'Action', run: () => this.ui.toggleTheme() },

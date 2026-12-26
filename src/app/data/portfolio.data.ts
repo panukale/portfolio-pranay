@@ -11,7 +11,7 @@ export const PROFILE = {
   email: 'pranaykale06@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pranay-kale-1a89a6293',
   github: 'https://github.com/',
-  resume: 'resume/Pranay_Kale.pdf',
+  resume: 'resume/PranayKale-Resume.pdf',
   resumeShort: 'resume/Pranay_Kale_M.pdf',
   dailyRequests: 5_500_000,
 };

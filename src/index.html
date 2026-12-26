@@ -1,13 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <title>PortfolioPranay</title>
+  <title>Pranay Kale | Java Backend Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pranay Kale, Java backend engineer at Route Mobile. High-throughput REST APIs, telecom SMS and RCS routing, retry engines and Redis-backed systems handling millions of requests a day.">
+  <meta name="author" content="Pranay Kale">
+  <meta name="theme-color" content="#eef3f7">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pranay Kale | Java Backend Engineer">
+  <meta property="og:description" content="I build the pipes that carry millions of messages a day. See the systems, flow by flow.">
+  <meta property="og:image" content="images/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark') t = 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pranay Kale",
+    "jobTitle": "Java Backend Engineer",
+    "worksFor": { "@type": "Organization", "name": "Route Mobile" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+    "sameAs": ["https://www.linkedin.com/in/pranay-kale-1a89a6293"],
+    "knowsAbout": ["Java", "Spring Boot", "Redis", "MySQL", "SMPP", "RCS", "HAProxy"]
+  }
+  </script>
 </head>
 <body>
   <app-root></app-root>
+  <noscript>Pranay Kale, Java backend engineer. Email prankale1828@gmail.com.</noscript>
 </body>
 </html>

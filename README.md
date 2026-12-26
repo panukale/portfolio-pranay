@@ -1,59 +1,56 @@
-# PortfolioPranay
+# Pranay Kale — portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Angular 21 (standalone, zoneless, signals). No 3D runtime, self-hosted fonts, ~64 kB initial JS+CSS over the wire.
 
-## Development server
-
-To start a local development server, run:
+## Run
 
 ```bash
-ng serve
+npm install
+npm start          # http://localhost:4200
+npm run build      # output in dist/portfolio-pranay/browser (deploy this folder, e.g. Vercel)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Edit content
 
-## Code scaffolding
+Everything you see is in **`src/app/data/portfolio.data.ts`**:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Export | What it controls |
+| --- | --- |
+| `PROFILE` | name, email, LinkedIn, GitHub, résumé paths |
+| `CAPABILITIES` | "What I can build for your team" table |
+| `FLOWS` | the interactive diagrams in "How the systems work" (nodes, edges, scenarios) |
+| `TIMELINE` | experience timeline |
+| `PROJECTS` | project list; `flowId` links a project to its diagram |
+| `TRANSLATIONS` | mechanical → software table in About |
 
-```bash
-ng generate component component-name
+### Adding a new flow diagram
+
+Add an object to `FLOWS`. Node `x` runs 0–1075, `y` 60–360; boxes are 142 × 58.
+`kind` sets the shape: `client` (dashed), `service`, `worker`, `store` (cylinder), `external` (double border), `terminal` (pill).
+Each scenario's `path` is a list of node ids; consecutive ids must be joined by an edge (either direction).
+
+## Structure
+
+```
+src/app/
+  app.*                     shell: header, scroll-spy, footer title block, toast
+  core/ui.service.ts        theme, toast, clipboard, scroll, cross-section signals
+  data/portfolio.data.ts    all content
+  shared/icon.ts            inline SVG icons
+  shared/command-palette.ts Ctrl/⌘ + K menu
+  sections/
+    hero/                   headline + animated schematic + simulated trace
+    capabilities/           what I can do
+    flow-explorer/          interactive architecture diagrams (lazy-loaded with @defer)
+    experience/  projects/  about/  contact/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Features
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Interactive flow explorer: Run / Step / Reset, success and failure scenarios, clickable nodes with explanations
+- Command palette (Ctrl/⌘ + K): jump to sections, open flows, copy email, download résumé, toggle theme
+- Light / dark theme, remembered per visitor, no flash on load
+- Contact composer that opens the visitor's email app pre-filled; one-click copy email
+- Project filters; "See the flow" jumps straight to that project's diagram
+- Responsive down to 360 px with a vertical pipeline on phones; keyboard accessible; respects reduced motion
+- SEO: meta description, Open Graph image, JSON-LD Person schema

@@ -1,420 +1,101 @@
-<div class="portfolio-v3">
-  <div class="space-bg"></div>
-  <div class="noise-layer"></div>
-  <div class="aurora aurora-one"></div>
-  <div class="aurora aurora-two"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="navbar-v3">
-    <a href="#home" class="brand-v3">
-      <img src="images/pranay-profile.png" alt="Pranay Kale" class="logo-avatar" />
-
-      <div class="brand-text">
+<header class="topbar" [class.scrolled]="scrolled()">
+  <div class="wrap bar">
+    <a class="brand" href="#top" (click)="go('top', $event)">
+      <img src="images/pranay-avatar.webp" alt="" width="36" height="36" />
+      <span>
         <b>Pranay Kale</b>
-        <small>Java Backend Developer</small>
-      </div>
+        <small>Java backend engineer</small>
+      </span>
     </a>
 
-    <nav>
-      <a href="#systems">Systems</a>
-      <a href="#projects">Projects</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#fusion">Fusion</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav" [class.open]="menuOpen()" aria-label="Sections">
+      @for (item of nav; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          (click)="go(item.id, $event)"
+          [attr.aria-current]="active() === item.id ? 'true' : null"
+          >{{ item.label }}</a
+        >
+      }
+      <a href="#contact" class="nav-cta" (click)="go('contact', $event)">Contact</a>
     </nav>
-  </header>
 
-  <main>
-    <section class="spline-banner">
-      <iframe
-        src="https://my.spline.design/thebluemarble-NOfaO9TebJ52NE32z18EP5Hr/"
-        frameborder="0"
-        allowfullscreen
+    <div class="tools">
+      <button class="kbd-btn" type="button" (click)="ui.paletteOpen.set(true)" aria-label="Open command menu">
+        <app-icon name="search" [size]="16" />
+        <kbd>{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+      </button>
+      <button
+        class="icon-btn"
+        type="button"
+        (click)="ui.toggleTheme()"
+        [attr.aria-label]="ui.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
       >
-      </iframe>
+        <app-icon [name]="ui.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button
+        class="icon-btn menu-btn"
+        type="button"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Menu"
+      >
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
 
-      <div class="spline-overlay">
-        <span>MECHANICAL × SOFTWARE × TELECOM</span>
+<main id="main">
+  <app-hero id="top" />
+  <app-statement />
+  <app-capabilities id="capabilities" />
+  <app-exploded id="inside" />
 
-        <h1>
-          Production Systems.
-          <br />
-          Backend Architecture.
-          <br />
-          Mechanical Thinking.
-        </h1>
+  @defer (on viewport; prefetch on idle) {
+    <app-flow-explorer id="flows" />
+  } @placeholder {
+    <div id="flows" class="defer-slot" aria-hidden="true"></div>
+  }
 
-        <p>
-          Interactive engineering layer visualizing system thinking, network flow, message routing
-          and backend architecture.
-        </p>
-      </div>
-    </section>
-    <section id="home" class="cinematic-hero">
-      <div class="hero-copy-v3">
-        <p class="orbit-pill">
-          <span></span>
-          Mechanical Engineer → Java Backend Systems
-        </p>
+  <app-experience id="experience" />
+  <app-projects id="work" />
+  <app-about id="about" />
+  <app-contact id="contact" />
+</main>
 
-        <h1>
-          Mechanical mind building
-          <em>production backend systems.</em>
-        </h1>
+<footer class="titleblock wrap" aria-label="Footer">
+  <div class="tb-cell tb-name">
+    <span>Drawn by</span>
+    <b>Pranay Kale</b>
+  </div>
+  <div class="tb-cell">
+    <span>Discipline</span>
+    <b>Java backend, telecom</b>
+  </div>
+  <div class="tb-cell">
+    <span>Location</span>
+    <b>{{ profile.location }}</b>
+  </div>
+  <div class="tb-cell">
+    <span>Revision</span>
+    <b>{{ year }}</b>
+  </div>
+  <div class="tb-cell tb-links">
+    <a [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><app-icon name="linkedin" /></a>
+    <a [href]="profile.github" target="_blank" rel="noopener" aria-label="GitHub"><app-icon name="github" /></a>
+    <a [href]="'mailto:' + profile.email" aria-label="Email"><app-icon name="mail" /></a>
+  </div>
+</footer>
 
-        <p class="hero-summary-v3">
-          I design Java backend systems for telecom platforms, retry engines, routing workflows,
-          SMPP/Kannel integrations, and high-volume message processing.
-        </p>
+@if (ui.paletteOpen()) {
+  <app-command-palette />
+}
 
-        <div class="hero-actions-v3">
-          <a href="#projects" class="btn-v3 primary-v3">Explore Systems</a>
-          <a href="resume/Pranay_Kale.pdf" class="btn-v3 ghost-v3" download>Download Resume</a>
-          <a href="https://github.com/" target="_blank" class="btn-v3 ghost-v3">GitHub</a>
-          <a href="https://linkedin.com/" target="_blank" class="btn-v3 ghost-v3">LinkedIn</a>
-        </div>
-
-        <div class="hero-metrics-v3">
-          <div>
-            <strong>2+</strong>
-            <span>Years Experience</span>
-          </div>
-          <div>
-            <strong>5+</strong>
-            <span>Systems Built</span>
-          </div>
-          <div>
-            <strong>12+</strong>
-            <span>Backend Skills</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-art-stage">
-        <div class="orbit-ring ring-one"></div>
-        <div class="orbit-ring ring-two"></div>
-        <div class="orbit-ring ring-three"></div>
-
-        <div class="hero-art-card">
-          <img
-            src="images/mechanical-backend-hero.jpg"
-            alt="Mechanical engineer working with backend system and telecom network"
-          />
-
-          <div class="art-glow"></div>
-
-          <div class="message-chip chip-one">
-            <b>MSG</b>
-            <span>submit_sm</span>
-          </div>
-
-          <div class="message-chip chip-two">
-            <b>DLR</b>
-            <span>delivery receipt</span>
-          </div>
-
-          <div class="message-chip chip-three">
-            <b>ACK</b>
-            <span>operator response</span>
-          </div>
-
-          <div class="tech-node node-one">Java</div>
-          <div class="tech-node node-two">Sms_Router</div>
-          <div class="tech-node node-three">MySQL</div>
-          <div class="tech-node node-four">Redis</div>
-
-          <div class="packet-line packet-line-one"></div>
-          <div class="packet-line packet-line-two"></div>
-          <div class="packet-line packet-line-three"></div>
-        </div>
-
-        <div class="floating-terminal">
-          <div class="terminal-header">
-            <i></i><i></i><i></i>
-            <span>HlrPollWorker.java</span>
-          </div>
-          <pre>
-pollPartition()
-.callHLRApi()
-.moveToNextRetry()
-.updateStatus()
-.archiveRecord();</pre
-          >
-        </div>
-      </div>
-    </section>
-
-    <section id="systems" class="section-v3">
-      <div class="section-heading-v3">
-        <p>Production Systems</p>
-        <h2>Built around reliability, routing, retry, and scale.</h2>
-      </div>
-
-      <div class="systems-board">
-        <article>
-          <span class="status-dot"></span>
-          <h3>Java Backend</h3>
-          <p>Core Java systems designed for long-running production workflows.</p>
-        </article>
-
-        <article>
-          <span class="status-dot"></span>
-          <h3>Telecom Routing</h3>
-          <p>SMPP, Kannel, operator selection, DLR handling, and traffic flow.</p>
-        </article>
-
-        <article>
-          <span class="status-dot"></span>
-          <h3>Retry Engines</h3>
-          <p>Configurable retry schedule, partition strategy, and failure recovery.</p>
-        </article>
-
-        <article>
-          <span class="status-dot"></span>
-          <h3>Database Flow</h3>
-          <p>MySQL-backed processing with partition-aware polling and updates.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="skills" class="section-v3 skills-section-v3">
-      <div class="section-heading-v3">
-        <p>Technical Stack</p>
-        <h2>Skills shaped by production issues, not tutorials.</h2>
-      </div>
-
-      <div class="skills-cloud-v3">
-        <span>Java 8</span>
-        <span>MySQL</span>
-        <span>Redis</span>
-        <span>Linux</span>
-        <span>Tomcat</span>
-        <span>Kannel</span>
-        <span>SMPP</span>
-        <span>HTTP APIs</span>
-        <span>Threading</span>
-        <span>Connection Pooling</span>
-        <span>Retry Engine</span>
-        <span>System Design</span>
-      </div>
-    </section>
-
-    <section id="projects" class="section-v3">
-      <div class="section-heading-v3">
-        <p>Engineering Case Studies</p>
-        <h2>Projects explained like real backend systems.</h2>
-      </div>
-
-      <div class="case-study-grid-v3">
-        <article class="case-study-card-v3 hero-case">
-          <div class="case-topline">
-            <span>01</span>
-            <b>Java • MySQL • SMPP • Kannel</b>
-          </div>
-
-          <h3>Operator Solution Engine</h3>
-
-          <div class="case-content">
-            <div>
-              <p class="case-label">Problem</p>
-              <p>
-                Different telecom operators need different routing rules, message processing
-                behavior, and delivery handling.
-              </p>
-            </div>
-
-            <div>
-              <p class="case-label">Solution</p>
-              <p>
-                Built a Java backend engine to centralize operator routing, retry flow, and telecom
-                message processing.
-              </p>
-            </div>
-
-            <div>
-              <p class="case-label">System Value</p>
-              <p>
-                Shows production backend thinking, telecom domain understanding, and architecture
-                capability.
-              </p>
-            </div>
-          </div>
-
-          <a href="https://github.com/" target="_blank">View Repository</a>
-        </article>
-
-        <article class="case-study-card-v3">
-          <div class="case-topline">
-            <span>02</span>
-            <b>Java • HttpClient • MySQL</b>
-          </div>
-
-          <h3>HLR Poller Retry Engine</h3>
-          <p>
-            Partition-based polling system with worker threads, HTTP plugin calls, configurable
-            retry schedule, and terminal-state handling.
-          </p>
-          <a href="https://github.com/" target="_blank">View Repository</a>
-        </article>
-
-        <article class="case-study-card-v3">
-          <div class="case-topline">
-            <span>03</span>
-            <b>Java • APIs • Queue Flow</b>
-          </div>
-
-          <h3>Notification Processing Platform</h3>
-          <p>
-            Backend notification flow for queued messages, retry processing, API integration, and
-            delivery-status updates.
-          </p>
-          <a href="https://github.com/" target="_blank">View Repository</a>
-        </article>
-
-        <article class="case-study-card-v3">
-          <div class="case-topline">
-            <span>04</span>
-            <b>Java • MySQL • Web App</b>
-          </div>
-
-          <h3>Anuradha Chit Funds Web App</h3>
-          <p>
-            Business workflow system for members, slots, monthly collections, payment status, and
-            lucky draw management.
-          </p>
-          <a href="https://github.com/" target="_blank">View Repository</a>
-        </article>
-
-        <article class="case-study-card-v3">
-          <div class="case-topline">
-            <span>05</span>
-            <b>Angular • CSS • Vercel</b>
-          </div>
-
-          <h3>Portfolio Website</h3>
-          <p>
-            A recruiter-facing engineering portfolio built around backend systems, architecture, and
-            production problem solving.
-          </p>
-          <a href="https://github.com/" target="_blank">View Repository</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="architecture" class="section-v3">
-      <div class="section-heading-v3">
-        <p>Architecture Gallery</p>
-        <h2>Visual flows that explain how the systems work.</h2>
-      </div>
-
-      <div class="architecture-cinema">
-        <article>
-          <h3>Operator Engine Flow</h3>
-          <div class="cinema-flow">
-            <span>Client API</span>
-            <i></i>
-            <span>Router</span>
-            <i></i>
-            <span>Operator Engine</span>
-            <i></i>
-            <span>DLR</span>
-          </div>
-        </article>
-
-        <article>
-          <h3>HLR Poller Retry Flow</h3>
-          <div class="cinema-flow">
-            <span>DB Partition</span>
-            <i></i>
-            <span>Poll Worker</span>
-            <i></i>
-            <span>HTTP Plugin</span>
-            <i></i>
-            <span>Retry/Delete</span>
-          </div>
-        </article>
-
-        <article>
-          <h3>Database Partition Retry Strategy</h3>
-          <div class="cinema-flow">
-            <span>p0</span>
-            <i></i>
-            <span>p1</span>
-            <i></i>
-            <span>p2</span>
-            <i></i>
-            <span>pD / pM</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="fusion" class="section-v3 fusion-v3">
-      <div class="section-heading-v3">
-        <p>Mechanical + Software Fusion</p>
-        <h2>Mechanical engineering thinking mapped to backend architecture.</h2>
-      </div>
-
-      <div class="fusion-grid-v3">
-        <article>
-          <b>Gear System</b>
-          <span>Thread Coordination</span>
-        </article>
-
-        <article>
-          <b>Flow Mechanics</b>
-          <span>Queue Processing</span>
-        </article>
-
-        <article>
-          <b>Load Distribution</b>
-          <span>Connection Pooling</span>
-        </article>
-
-        <article>
-          <b>Failure Analysis</b>
-          <span>Retry Engine</span>
-        </article>
-
-        <article>
-          <b>Machine Design</b>
-          <span>System Design</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="section-v3 experience-v3">
-      <div>
-        <p>Experience</p>
-        <h2>Software Developer focused on reliable backend systems.</h2>
-        <span>
-          Working on Java backend systems, telecom platforms, routing logic, retry workflows,
-          database-backed processing, Linux environments, and production support.
-        </span>
-      </div>
-
-      <div class="experience-tags-v3">
-        <span>Java</span>
-        <span>MySQL</span>
-        <span>Redis</span>
-        <span>Linux</span>
-        <span>Telecom</span>
-        <span>System Design</span>
-      </div>
-    </section>
-
-    <section id="contact" class="contact-v3">
-      <p>Contact</p>
-      <h2>Ready to build reliable backend systems.</h2>
-      <span>
-        Open to Java Backend Developer roles involving telecom systems, high-volume APIs, databases,
-        threading, retry engines, and backend architecture.
-      </span>
-
-      <div class="hero-actions-v3">
-        <a href="mailto:prankale1828@gmail.com" class="btn-v3 primary-v3">Email Me</a>
-        <a href="https://github.com/" target="_blank" class="btn-v3 ghost-v3">GitHub</a>
-        <a href="https://linkedin.com/" target="_blank" class="btn-v3 ghost-v3">LinkedIn</a>
-      </div>
-    </section>
-  </main>
+<div class="toast" role="status" aria-live="polite">
+  @if (ui.toast(); as message) {
+    <span>{{ message }}</span>
+  }
 </div>

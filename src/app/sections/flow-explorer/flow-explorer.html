@@ -1,0 +1,182 @@
+<section class="section wrap" aria-labelledby="flow-title">
+  <header class="section-head reveal" scrollFx>
+    <h2 id="flow-title">How the systems work</h2>
+    <p>
+      Pick a system, choose what happens to the message, and press Run. Click any box to see what
+      that part does and why it’s built that way.
+    </p>
+  </header>
+
+  <div class="explorer">
+    <div class="rail" role="tablist" aria-label="Systems">
+      @for (f of flows; track f.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="f.id === flow().id"
+          [attr.aria-controls]="'panel-' + f.id"
+          (click)="pick(f.id)"
+        >
+          <b>{{ f.title }}</b>
+          <span><em>{{ f.metric.value }}</em> {{ f.metric.label }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="board" role="tabpanel" [id]="'panel-' + flow().id">
+      <div class="board-head">
+        <p class="summary">{{ flow().summary }}</p>
+        <div class="stack">
+          @for (s of flow().stack; track s) {
+            <span class="chip">{{ s }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="seg" role="radiogroup" aria-label="Scenario">
+          @for (sc of flow().scenarios; track sc.name; let i = $index) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="i === scenarioIdx()"
+              [attr.data-tone]="sc.tone"
+              (click)="pickScenario(i)"
+            >
+              {{ sc.name }}
+            </button>
+          }
+        </div>
+        <div class="play">
+          <button type="button" class="btn btn-primary" (click)="run()" [disabled]="playing()">
+            <app-icon name="play" [size]="15" />{{ done() ? 'Run again' : 'Run' }}
+          </button>
+          <button type="button" class="btn" (click)="step()" [disabled]="playing()">
+            <app-icon name="step" [size]="16" />Step
+          </button>
+          <button type="button" class="btn" (click)="reset()" aria-label="Reset">
+            <app-icon name="reset" [size]="16" />
+          </button>
+        </div>
+      </div>
+
+      <div class="svg-scroll">
+        <svg
+          viewBox="0 40 1075 340"
+          role="img"
+          [attr.aria-label]="flow().title + ' architecture diagram'"
+        >
+          <defs>
+            <marker id="fx-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 1 L9 5 L0 9" fill="none" stroke-width="1.5" class="mk" />
+            </marker>
+          </defs>
+
+          @for (g of geoms(); track g.index) {
+            <g class="edge" [attr.data-kind]="g.edge.kind ?? 'main'" [class.lit]="litEdges().has(g.index)">
+              <path [attr.d]="g.d" [attr.data-edge]="g.index" marker-end="url(#fx-arr)" />
+              @if (g.edge.label; as label) {
+                <rect
+                  [attr.x]="g.mx - edgeLabelWidth(label) / 2"
+                  [attr.y]="g.my - 10"
+                  [attr.width]="edgeLabelWidth(label)"
+                  height="20"
+                  rx="3"
+                />
+                <text [attr.x]="g.mx" [attr.y]="g.my + 4" text-anchor="middle">{{ label }}</text>
+              }
+            </g>
+          }
+
+          @for (n of flow().nodes; track n.id) {
+            <g
+              class="node"
+              [attr.data-kind]="n.kind"
+              [class.visited]="visited().has(n.id)"
+              [class.current]="current() === n.id"
+              [class.selected]="selected() === n.id"
+              tabindex="0"
+              role="button"
+              [attr.aria-label]="n.label + ': ' + n.sub"
+              [attr.aria-pressed]="selected() === n.id"
+              (click)="select(n.id)"
+              (keydown.enter)="select(n.id)"
+              (keydown.space)="$event.preventDefault(); select(n.id)"
+            >
+              @if (n.kind === 'store') {
+                <path class="shape" [attr.d]="nodeShape(n)" />
+              } @else {
+                <rect
+                  class="shape"
+                  [attr.x]="n.x - W / 2"
+                  [attr.y]="n.y - H / 2"
+                  [attr.width]="W"
+                  [attr.height]="H"
+                  [attr.rx]="n.kind === 'terminal' ? H / 2 : 4"
+                />
+                @if (n.kind === 'external') {
+                  <rect
+                    class="inner"
+                    [attr.x]="n.x - W / 2 + 4"
+                    [attr.y]="n.y - H / 2 + 4"
+                    [attr.width]="W - 8"
+                    [attr.height]="H - 8"
+                    rx="2"
+                  />
+                }
+              }
+              <text class="n-label" [attr.x]="n.x" [attr.y]="n.y + (n.kind === 'store' ? 7 : 1)" text-anchor="middle">
+                {{ n.label }}
+              </text>
+              <text class="n-sub" [attr.x]="n.x" [attr.y]="n.y + (n.kind === 'store' ? 23 : 18)" text-anchor="middle">
+                {{ n.sub }}
+              </text>
+            </g>
+          }
+
+          @if (packet(); as p) {
+            <circle class="packet" [attr.cx]="p.x" [attr.cy]="p.y" r="7" />
+          }
+        </svg>
+      </div>
+
+      <p class="swipe">Swipe the diagram sideways to see all of it.</p>
+      <ul class="legend" aria-label="Legend">
+        <li><i class="lg-service"></i>Service</li>
+        <li><i class="lg-store"></i>Data store</li>
+        <li><i class="lg-external"></i>External system</li>
+        <li><i class="lg-terminal"></i>End state</li>
+        <li><i class="lg-alt"></i>Failure path</li>
+        <li><i class="lg-return"></i>Return / loop</li>
+      </ul>
+
+      <div class="readout">
+        <div class="inspect" aria-live="polite">
+          @if (inspected(); as n) {
+            <p class="i-kicker">{{ n.sub }}</p>
+            <h3>{{ n.label }}</h3>
+            <p>{{ n.explain }}</p>
+          } @else {
+            <p class="i-kicker">Inspector</p>
+            <h3>Click a box, or press Run</h3>
+            <p>Each part of the diagram explains what it does and why it was designed that way.</p>
+          }
+        </div>
+
+        <div class="trace">
+          <p class="i-kicker">Path for “{{ scenario().name }}”</p>
+          <ol>
+            @for (id of scenario().path; track $index; let i = $index) {
+              <li [class.on]="i <= cursor()" [class.now]="i === cursor()">
+                {{ nodeMap().get(id)?.label }}
+              </li>
+            }
+          </ol>
+          @if (done()) {
+            <p class="outcome" [attr.data-tone]="scenario().tone">{{ scenario().outcome }}</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

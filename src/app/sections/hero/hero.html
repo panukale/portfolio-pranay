@@ -1,0 +1,152 @@
+<section class="hero wrap" aria-labelledby="hero-title" scrollFx>
+  <svg class="gears" viewBox="-200 -200 420 400" aria-hidden="true">
+    <g class="g1">
+      <path [attr.d]="gearBig" />
+      <circle r="108" /><circle r="34" /><circle r="12" />
+      @for (a of [0, 60, 120, 180, 240, 300]; track a) {
+        <circle r="14" [attr.cx]="70 * cos(a)" [attr.cy]="70 * sin(a)" />
+      }
+    </g>
+    <g class="g2" transform="translate(196 -112)">
+      <g class="g2r"><path [attr.d]="gearSmall" /><circle r="22" /><circle r="7" /></g>
+    </g>
+    <line x1="-200" y1="0" x2="220" y2="0" class="axis" />
+    <line x1="0" y1="-200" x2="0" y2="200" class="axis" />
+  </svg>
+  <p class="status"><span class="pulse" aria-hidden="true"></span>Open to backend roles, {{ profile.location }}</p>
+
+  <h1 id="hero-title">
+    <span class="l1">I build the pipes that carry</span>
+    <span class="l2">millions of messages a day.</span>
+  </h1>
+
+  <div class="intro">
+    <p class="lede">
+      Java backend engineer at Route Mobile. I design the APIs, routers and retry engines behind SMS
+      and RCS traffic for Jio, LIC and ICICI. Before software, I was trained as a mechanical
+      engineer, and I still design systems like machines.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#flows" (click)="$event.preventDefault(); ui.scrollTo('flows')">
+        <app-icon name="flow" />See how the systems work
+      </a>
+      <a class="btn" [href]="profile.resume" download>
+        <app-icon name="download" />Download resume
+      </a>
+      <a class="btn icon-only" [href]="profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <app-icon name="linkedin" />
+      </a>
+      <a class="btn icon-only" [href]="profile.github" target="_blank" rel="noopener" aria-label="GitHub">
+        <app-icon name="github" />
+      </a>
+    </div>
+  </div>
+
+  <div class="stage" scrollFx>
+  <figure class="drawing" aria-labelledby="drawing-cap">
+    <div class="drawing-bar">
+      <figcaption id="drawing-cap">The path of one SMS, simplified</figcaption>
+      <span class="sim">Simulated trace</span>
+    </div>
+
+    <div class="svg-scroll">
+      <svg viewBox="0 0 1140 250" role="img" aria-label="Client app sends to REST API, then router, then SMPP box, then operator. Delivery reports return to the API.">
+        <defs>
+          <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M5 0 L5 10" stroke="currentColor" stroke-width="1.4" />
+          </marker>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor" stroke-width="1.4" />
+          </marker>
+          <path id="main-path" d="M25 128 H1115" />
+          <path id="dlr-path" d="M1040 160 V212 H335 V160" />
+        </defs>
+
+        <!-- dimension line -->
+        <g class="dim">
+          <line x1="25" y1="18" x2="25" y2="88" />
+          <line x1="1115" y1="18" x2="1115" y2="88" />
+          <line x1="25" y1="38" x2="470" y2="38" marker-start="url(#arr)" />
+          <line x1="670" y1="38" x2="1115" y2="38" marker-end="url(#arr)" />
+          <text x="570" y="43" text-anchor="middle">5–6 million requests / day</text>
+        </g>
+
+        <!-- wires -->
+        @for (w of wires; track w.label; let i = $index) {
+          <g class="wire" [style.--i]="i">
+            <line [attr.x1]="w.x1" y1="128" [attr.x2]="w.x2" y2="128" marker-end="url(#arr)" />
+            <text [attr.x]="(w.x1 + w.x2) / 2" y="116" text-anchor="middle">{{ w.label }}</text>
+          </g>
+        }
+
+        <!-- DLR return -->
+        <g class="return">
+          <use href="#dlr-path" />
+          <rect x="655" y="201" width="58" height="22" rx="3" />
+          <text x="684" y="216" text-anchor="middle">DLR</text>
+        </g>
+
+        <!-- packets -->
+        @if (!ui.reducedMotion) {
+          @for (p of packets; track p) {
+            <circle class="packet" r="5">
+              <animateMotion dur="4s" repeatCount="indefinite" [attr.begin]="p + 1.4 + 's'" calcMode="linear">
+                <mpath href="#main-path" />
+              </animateMotion>
+            </circle>
+          }
+          @for (p of [0.6, 2.6]; track p) {
+            <circle class="packet ok" r="4">
+              <animateMotion dur="3s" repeatCount="indefinite" [attr.begin]="p + 3 + 's'">
+                <mpath href="#dlr-path" />
+              </animateMotion>
+            </circle>
+          }
+        }
+        <!-- nodes -->
+        @for (s of stages; track s.label; let i = $index) {
+          <g class="node" [style.--i]="i">
+            <rect [attr.x]="s.x - 75" y="96" width="150" height="64" rx="4" />
+            <path class="corner" [attr.d]="'M' + (s.x - 75) + ' 106 V96 H' + (s.x - 65) + ' M' + (s.x + 65) + ' 160 H' + (s.x + 75) + ' V150'" />
+            <text class="n-label" [attr.x]="s.x" y="124" text-anchor="middle">{{ s.label }}</text>
+            <text class="n-sub" [attr.x]="s.x" y="144" text-anchor="middle">{{ s.sub }}</text>
+          </g>
+        }
+
+      </svg>
+    </div>
+
+    <ol class="pipe" aria-hidden="true">
+      @for (s of stages; track s.label; let i = $index) {
+        <li>
+          <b>{{ s.label }}</b><span>{{ s.sub }}</span>
+          @if (wires[i]; as w) {
+            <em>{{ w.label }}</em>
+          }
+        </li>
+      }
+      @if (!ui.reducedMotion) {
+        <i class="drop"></i>
+      }
+    </ol>
+
+    <div class="drawing-foot">
+      <ol class="log" aria-label="Simulated delivery log" aria-live="off">
+        @for (l of log(); track l.id) {
+          <li>
+            <span class="t">{{ l.time }}</span>
+            <span>msg {{ l.msg }}</span>
+            <span>{{ l.op }}</span>
+            <span class="s" [attr.data-s]="l.status">{{ l.status }}</span>
+            <span class="t">{{ l.ms }} ms</span>
+          </li>
+        }
+      </ol>
+      <div class="counter">
+        <b>{{ moved() | number }}</b>
+        <p>messages a pipeline at {{ perSecond | number: '1.0-0' }}/s moves while you’ve been on this page.</p>
+      </div>
+    </div>
+  </figure>
+  </div>
+</section>
